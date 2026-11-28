@@ -18,7 +18,34 @@
     justify-content: center;
     padding: 24px;
     font-family: "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic", "Meiryo", sans-serif;
-    background: linear-gradient(160deg, #ffe3da 0%, #fff3f0 45%, #ffffff 100%);
+    background: linear-gradient(160deg, #0d3b2e 0%, #15573f 35%, #1f7350 60%, #eaf6ef 100%);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .snow-layer {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 0;
+  }
+
+  .snowflake {
+    position: absolute;
+    top: -10%;
+    color: #ffffff;
+    opacity: 0.85;
+    text-shadow: 0 0 4px rgba(255, 255, 255, 0.6);
+    animation-name: snowfall;
+    animation-timing-function: linear;
+    animation-iteration-count: infinite;
+  }
+
+  @keyframes snowfall {
+    0% { transform: translateY(0) translateX(0); }
+    50% { transform: translateY(55vh) translateX(12px); }
+    100% { transform: translateY(115vh) translateX(-10px); }
   }
 
   .card {
@@ -26,9 +53,18 @@
     max-width: 360px;
     background: #ffffff;
     border-radius: 28px;
-    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.08);
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.18);
     padding: 36px 28px;
     text-align: center;
+    position: relative;
+    z-index: 1;
+    border-top: 10px solid transparent;
+    border-image: repeating-linear-gradient(-45deg, #e74c3c 0 14px, #ffffff 14px 28px, #2ecc71 28px 42px, #ffffff 42px 56px) 10;
+  }
+
+  .xmas-emoji {
+    font-size: 22px;
+    margin: 0 4px;
   }
 
   h1 {
@@ -285,8 +321,9 @@
 </style>
 </head>
 <body>
+  <div class="snow-layer" id="snowLayer"></div>
   <div class="card">
-    <h1>Gravity ZERO</h1>
+    <h1><span class="xmas-emoji">🎄</span>Gravity ZERO<span class="xmas-emoji">🎄</span></h1>
     <p class="tagline">ートランポリン教室ー</p>
     <p class="subtitle">チケット残り枚数</p>
 
@@ -335,6 +372,23 @@
 <script>
   var API_URL = "https://script.google.com/macros/s/AKfycbyXM_CR2Ai4x3LBwpQujinXDcayLgdG2jrBhYDhASGGXM6YOweBCdnYxuP_kvqzl5IdHw/exec";
   var currentCode = "";
+
+  (function spawnSnowflakes() {
+    var layer = document.getElementById("snowLayer");
+    if (!layer) return;
+    var flakeChars = ["❄", "❅", "❆"];
+    var count = 28;
+    for (var i = 0; i < count; i++) {
+      var flake = document.createElement("span");
+      flake.className = "snowflake";
+      flake.textContent = flakeChars[i % flakeChars.length];
+      flake.style.left = (Math.random() * 100) + "vw";
+      flake.style.fontSize = (12 + Math.random() * 14) + "px";
+      flake.style.animationDuration = (8 + Math.random() * 10) + "s";
+      flake.style.animationDelay = (Math.random() * 10) + "s";
+      layer.appendChild(flake);
+    }
+  })();
 
   function callAPI(params, callback) {
     var script = document.createElement("script");
