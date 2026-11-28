@@ -48,6 +48,26 @@
     100% { transform: translateY(115vh) translateX(-10px); }
   }
 
+  .twinkle-star {
+    position: absolute;
+    color: #ffe066;
+    text-shadow: 0 0 6px rgba(255, 224, 102, 0.85);
+    animation-name: twinkle;
+    animation-timing-function: ease-in-out;
+    animation-iteration-count: infinite;
+  }
+
+  @keyframes twinkle {
+    0%, 100% { opacity: 0.2; transform: scale(0.8); }
+    50% { opacity: 1; transform: scale(1.2); }
+  }
+
+  .xmas-garland {
+    margin-top: 18px;
+    font-size: 19px;
+    letter-spacing: 6px;
+  }
+
   .card {
     width: 100%;
     max-width: 360px;
@@ -358,6 +378,8 @@
       </a>
       <span class="social-text">最新の情報は公式SNSで!</span>
     </div>
+
+    <div class="xmas-garland">🎅 🎁 ⭐ 🎄 ⭐ 🎁 🎅</div>
   </div>
 
   <canvas id="firework-canvas"></canvas>
@@ -387,6 +409,20 @@
       flake.style.animationDuration = (8 + Math.random() * 10) + "s";
       flake.style.animationDelay = (Math.random() * 10) + "s";
       layer.appendChild(flake);
+    }
+
+    var starChars = ["⭐", "✨"];
+    var starCount = 14;
+    for (var j = 0; j < starCount; j++) {
+      var star = document.createElement("span");
+      star.className = "twinkle-star";
+      star.textContent = starChars[j % starChars.length];
+      star.style.left = (Math.random() * 100) + "vw";
+      star.style.top = (Math.random() * 45) + "vh";
+      star.style.fontSize = (10 + Math.random() * 10) + "px";
+      star.style.animationDuration = (1.8 + Math.random() * 2.2) + "s";
+      star.style.animationDelay = (Math.random() * 3) + "s";
+      layer.appendChild(star);
     }
   })();
 
