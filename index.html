@@ -426,21 +426,84 @@
     }
   })();
 
-  function callAPI(params, callback) {
-    var script = document.createElement("script");
-    var cbName = "cb_" + Date.now();
-    window[cbName] = function(data) {
-      delete window[cbName];
-      document.head.removeChild(script);
-      callback(null, data);
-    };
-    script.onerror = function() {
-      delete window[cbName];
-      document.head.removeChild(script);
-      callback(new Error("通信エラー"));
-    };
-    script.src = API_URL + "?" + params + "&callback=" + cbName;
-    document.head.appendChild(script);
+  /**
+   * GASをJSONPで呼び出す。
+   * opts.retries: 通信に失敗したとき(接続エラー・一定時間の無応答)に、同じリクエストを自動で再送する回数。
+   *   消化(checkin)のようにデータを書き換える呼び出しでは、必ずridを付けた上でのみ指定すること
+   *   (サーバーが同じridを二重に消化しないため、再送しても安全)。
+   */
+  function callAPI(params, callback, opts) {
+    opts = opts || {};
+    var retriesLeft = opts.retries || 0;
+    var TIMEOUT_MS = 20000;
+
+    function attempt() {
+      var script = document.createElement("script");
+      // 同じミリ秒に2回呼んでも名前が重ならないよう、ランダム文字列を足す。
+      var cbName = "cb_" + Date.now() + "_" + Math.random().toString(36).slice(2);
+      var finished = false;
+      var timer = null;
+
+      function cleanup() {
+        finished = true;
+        clearTimeout(timer);
+        delete window[cbName];
+        if (script.parentNode) script.parentNode.removeChild(script);
+      }
+      function fail() {
+        if (finished) return;
+        cleanup();
+        if (retriesLeft > 0) {
+          retriesLeft--;
+          setTimeout(attempt, 1200);
+        } else {
+          callback(new Error("通信エラー"));
+        }
+      }
+
+      window[cbName] = function(data) {
+        if (finished) return;
+        cleanup();
+        callback(null, data);
+      };
+      script.onerror = fail;
+      // 応答が返らないまま止まった場合(電波が不安定なときなど)も、エラーとして扱う。
+      timer = setTimeout(fail, TIMEOUT_MS);
+      script.src = API_URL + "?" + params + "&callback=" + cbName;
+      document.head.appendChild(script);
+    }
+    attempt();
+  }
+
+  // ---- 受講(checkin)のリクエストID ----
+  // 1回の受講操作には、同じridを使い続ける。通信エラーのあと押し直しても、画面を開き直しても、
+  // 前の送信がサーバーで成功していれば、サーバーは二重に消化せず同じ結果を返す。
+  // ridは、サーバーから結果(成功または明確な拒否)を受け取った時点で捨てる。
+  var CHECKIN_RID_TTL_MS = 30 * 60 * 1000;
+
+  function checkinRidKey(code) {
+    return "gzeroCheckinPending:" + code;
+  }
+
+  function getCheckinRid(code) {
+    try {
+      var raw = localStorage.getItem(checkinRidKey(code));
+      if (raw) {
+        var saved = JSON.parse(raw);
+        if (saved && saved.rid && (Date.now() - saved.at) < CHECKIN_RID_TTL_MS) return saved.rid;
+      }
+    } catch (e) {}
+    var rid = (window.crypto && crypto.randomUUID)
+      ? crypto.randomUUID()
+      : Date.now().toString(36) + "-" + Math.random().toString(36).slice(2) + Math.random().toString(36).slice(2);
+    try {
+      localStorage.setItem(checkinRidKey(code), JSON.stringify({ rid: rid, at: Date.now() }));
+    } catch (e) {}
+    return rid;
+  }
+
+  function clearCheckinRid(code) {
+    try { localStorage.removeItem(checkinRidKey(code)); } catch (e) {}
   }
 
   var codeInput = document.getElementById("codeInput");
@@ -714,14 +777,20 @@
     checkinBtn.disabled = true;
     checkinBtn.textContent = "更新中...";
 
-    callAPI("action=checkin&code=" + encodeURIComponent(currentCode), function(err, result) {
+    var codeAtClick = currentCode;
+    var rid = getCheckinRid(codeAtClick);
+    callAPI("action=checkin&code=" + encodeURIComponent(codeAtClick) + "&rid=" + encodeURIComponent(rid), function(err, result) {
       checkinInFlight = false;
       if (err || !result) {
+        // 通信エラー。サーバーで処理済みかどうかは分からないため、ridは残しておく
+        // (押し直しても、処理済みなら二重には消化されない)。
         checkinBtn.disabled = false;
         checkinBtn.textContent = "1回受講する";
-        msgEl.textContent = "通信エラーが発生しました。";
+        msgEl.textContent = "通信エラーが発生しました。電波の良い場所で、もう一度お試しください。";
         return;
       }
+      // サーバーから結果(成功・拒否)を受け取れたので、ridは役目を終えた。
+      clearCheckinRid(codeAtClick);
       if (!result.success) {
         alert(result.message);
         checkinBtn.disabled = false;
@@ -735,7 +804,7 @@
       if (result.newBalance === 0) {
         playFireworkEffect(showGrowthMessage);
       }
-    });
+    }, { retries: 2 });
   });
 
   codeInput.addEventListener("keydown", function(e) {
