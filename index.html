@@ -21,7 +21,14 @@
     justify-content: center;
     padding: 24px;
     font-family: "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic", "Meiryo", sans-serif;
-    background: linear-gradient(160deg, #0d3b2e 0%, #15573f 35%, #1f7350 60%, #eaf6ef 100%);
+    background-color: #c0202f;
+    background-image:
+      linear-gradient(45deg, #a81d2a 25%, transparent 25%),
+      linear-gradient(-45deg, #a81d2a 25%, transparent 25%),
+      linear-gradient(45deg, transparent 75%, #a81d2a 75%),
+      linear-gradient(-45deg, transparent 75%, #a81d2a 75%);
+    background-size: 44px 44px;
+    background-position: 0 0, 0 22px, 22px -22px, -22px 0px;
     position: relative;
     overflow: hidden;
   }
@@ -32,14 +39,18 @@
     pointer-events: none;
     overflow: hidden;
     z-index: 0;
+    background-image: url("newyear-pattern.svg");
+    background-size: 300px 300px;
+    background-repeat: repeat;
+    opacity: 0.9;
   }
 
   .snowflake {
     position: absolute;
     top: -10%;
-    color: #ffffff;
+    color: #ffd966;
     opacity: 0.85;
-    text-shadow: 0 0 4px rgba(255, 255, 255, 0.6);
+    text-shadow: 0 0 4px rgba(255, 217, 102, 0.6);
     animation-name: snowfall;
     animation-timing-function: linear;
     animation-iteration-count: infinite;
@@ -82,7 +93,7 @@
     position: relative;
     z-index: 1;
     border-top: 10px solid transparent;
-    border-image: repeating-linear-gradient(-45deg, #e74c3c 0 14px, #ffffff 14px 28px, #2ecc71 28px 42px, #ffffff 42px 56px) 10;
+    border-image: repeating-linear-gradient(-45deg, #c23b3b 0 14px, #ffffff 14px 28px, #d4af37 28px 42px, #ffffff 42px 56px) 10;
   }
 
   .xmas-emoji {
@@ -351,7 +362,7 @@
 <body>
   <div class="snow-layer" id="snowLayer"></div>
   <div class="card">
-    <h1><span class="xmas-emoji">🎄</span>Gravity ZERO<span class="xmas-emoji">🎄</span></h1>
+    <h1><span class="xmas-emoji">🎍</span>Gravity ZERO<span class="xmas-emoji">🎍</span></h1>
     <p class="tagline">ートランポリン教室ー</p>
     <p class="subtitle">チケット残り枚数</p>
 
@@ -387,7 +398,7 @@
       <span class="social-text">最新の情報は公式SNSで!</span>
     </div>
 
-    <div class="xmas-garland">🎅 🎁 ⭐ 🎄 ⭐ 🎁 🎅</div>
+    <div class="xmas-garland">🎍 🧧 🐑 🎍 🐑 🧧 🎍</div>
   </div>
 
   <canvas id="firework-canvas"></canvas>
@@ -406,18 +417,6 @@
   (function spawnSnowflakes() {
     var layer = document.getElementById("snowLayer");
     if (!layer) return;
-    var flakeChars = ["❄", "❅", "❆"];
-    var count = 28;
-    for (var i = 0; i < count; i++) {
-      var flake = document.createElement("span");
-      flake.className = "snowflake";
-      flake.textContent = flakeChars[i % flakeChars.length];
-      flake.style.left = (Math.random() * 100) + "vw";
-      flake.style.fontSize = (12 + Math.random() * 14) + "px";
-      flake.style.animationDuration = (8 + Math.random() * 10) + "s";
-      flake.style.animationDelay = (Math.random() * 10) + "s";
-      layer.appendChild(flake);
-    }
 
     var starChars = ["⭐", "✨"];
     var starCount = 14;

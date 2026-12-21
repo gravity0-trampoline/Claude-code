@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="300" height="300" viewBox="0 0 300 300">
+  <defs>
+    <g id="ume">
+      <g fill="#fdf6e3" stroke="#d9a334" stroke-width="1.2">
+        <ellipse cx="0" cy="-11" rx="7" ry="9" transform="rotate(0)"/>
+        <ellipse cx="0" cy="-11" rx="7" ry="9" transform="rotate(72)"/>
+        <ellipse cx="0" cy="-11" rx="7" ry="9" transform="rotate(144)"/>
+        <ellipse cx="0" cy="-11" rx="7" ry="9" transform="rotate(216)"/>
+        <ellipse cx="0" cy="-11" rx="7" ry="9" transform="rotate(288)"/>
+      </g>
+      <circle r="3.5" fill="#d9a334"/>
+    </g>
+    <g id="ume-ray">
+      <g stroke="#e8c468" stroke-width="1" opacity="0.8">
+        <line x1="0" y1="0" x2="0" y2="-26" transform="rotate(0)"/>
+        <line x1="0" y1="0" x2="0" y2="-26" transform="rotate(45)"/>
+        <line x1="0" y1="0" x2="0" y2="-26" transform="rotate(90)"/>
+        <line x1="0" y1="0" x2="0" y2="-26" transform="rotate(135)"/>
+        <line x1="0" y1="0" x2="0" y2="-26" transform="rotate(180)"/>
+        <line x1="0" y1="0" x2="0" y2="-26" transform="rotate(225)"/>
+        <line x1="0" y1="0" x2="0" y2="-26" transform="rotate(270)"/>
+        <line x1="0" y1="0" x2="0" y2="-26" transform="rotate(315)"/>
+      </g>
+      <use href="#ume"/>
+    </g>
+    <g id="kiku" fill="#d9a334">
+      <g>
+        <path d="M0,-3 L2.4,-20 L0,-25 L-2.4,-20 Z" transform="rotate(0)"/>
+        <path d="M0,-3 L2.4,-20 L0,-25 L-2.4,-20 Z" transform="rotate(22.5)"/>
+        <path d="M0,-3 L2.4,-20 L0,-25 L-2.4,-20 Z" transform="rotate(45)"/>
+        <path d="M0,-3 L2.4,-20 L0,-25 L-2.4,-20 Z" transform="rotate(67.5)"/>
+        <path d="M0,-3 L2.4,-20 L0,-25 L-2.4,-20 Z" transform="rotate(90)"/>
+        <path d="M0,-3 L2.4,-20 L0,-25 L-2.4,-20 Z" transform="rotate(112.5)"/>
+        <path d="M0,-3 L2.4,-20 L0,-25 L-2.4,-20 Z" transform="rotate(135)"/>
+        <path d="M0,-3 L2.4,-20 L0,-25 L-2.4,-20 Z" transform="rotate(157.5)"/>
+        <path d="M0,-3 L2.4,-20 L0,-25 L-2.4,-20 Z" transform="rotate(180)"/>
+        <path d="M0,-3 L2.4,-20 L0,-25 L-2.4,-20 Z" transform="rotate(202.5)"/>
+        <path d="M0,-3 L2.4,-20 L0,-25 L-2.4,-20 Z" transform="rotate(225)"/>
+        <path d="M0,-3 L2.4,-20 L0,-25 L-2.4,-20 Z" transform="rotate(247.5)"/>
+        <path d="M0,-3 L2.4,-20 L0,-25 L-2.4,-20 Z" transform="rotate(270)"/>
+        <path d="M0,-3 L2.4,-20 L0,-25 L-2.4,-20 Z" transform="rotate(292.5)"/>
+        <path d="M0,-3 L2.4,-20 L0,-25 L-2.4,-20 Z" transform="rotate(315)"/>
+        <path d="M0,-3 L2.4,-20 L0,-25 L-2.4,-20 Z" transform="rotate(337.5)"/>
+      </g>
+      <circle r="4" fill="#f6d77a"/>
+    </g>
+    <g id="kumo" fill="#d9a334" opacity="0.9">
+      <path d="M0,20 Q6,2 22,6 Q28,-8 44,0 Q58,-8 70,4 Q86,-2 92,14 Q98,26 86,30 L8,30 Q-4,28 0,20 Z"/>
+    </g>
+    <g id="spark" fill="#e8c468">
+      <path d="M0,-5 L1.2,-1.2 L5,0 L1.2,1.2 L0,5 L-1.2,1.2 L-5,0 L-1.2,-1.2 Z"/>
+    </g>
+  </defs>
+
+  <use href="#kumo" transform="translate(-10,10) scale(0.8)"/>
+  <use href="#kumo" transform="translate(230,250) scale(0.8) rotate(180)"/>
+  <use href="#kiku" transform="translate(250,35)"/>
+  <use href="#kiku" transform="translate(30,230) scale(0.85)"/>
+  <use href="#ume-ray" transform="translate(70,70) scale(0.9)"/>
+  <use href="#ume" transform="translate(190,110)"/>
+  <use href="#ume-ray" transform="translate(255,190) scale(0.8)"/>
+  <use href="#ume" transform="translate(95,190) scale(0.85)"/>
+  <use href="#spark" transform="translate(140,40)"/>
+  <use href="#spark" transform="translate(20,120) scale(1.3)"/>
+  <use href="#spark" transform="translate(220,150) scale(1.1)"/>
+  <use href="#spark" transform="translate(160,260) scale(1.2)"/>
+</svg>
