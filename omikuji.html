@@ -3,41 +3,48 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>教室おみくじ</title>
+<title>教室おみくじ | Gravity ZERO</title>
+<link rel="apple-touch-icon" href="グラゼロ教室アイコン.jpg">
+<link rel="icon" type="image/jpeg" href="グラゼロ教室アイコン.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&family=Shippori+Mincho:wght@700;800&display=swap">
 <style>
 :root{--red:#C8341F;--red-dark:#8F2314;--prize:#A8281A;--cream:#FBF1DC;--ink:#2B2118}
 *{box-sizing:border-box}
-body{margin:0;background:#eee;display:flex;justify-content:center}
+body{--s:1;margin:0;min-height:100vh;min-height:100dvh;display:flex;justify-content:center;align-items:center;background-color:var(--cream);
+  background-image:repeating-linear-gradient(0deg,rgba(200,52,31,.15) 0,rgba(200,52,31,.15) calc(26px*var(--s)),transparent calc(26px*var(--s)),transparent calc(52px*var(--s))),repeating-linear-gradient(90deg,rgba(200,52,31,.15) 0,rgba(200,52,31,.15) calc(26px*var(--s)),transparent calc(26px*var(--s)),transparent calc(52px*var(--s)));overflow:hidden}
+/* 390px幅の画面を、iPadなど大きい画面では画面いっぱいまで拡大して表示する(JSでscaleを計算) */
+#wrap{flex:none}
 button{font-family:inherit}
-.app{width:100%;max-width:390px;min-height:620px;background-color:var(--cream);
-  background-image:repeating-linear-gradient(0deg,rgba(200,52,31,.15) 0,rgba(200,52,31,.15) 26px,transparent 26px,transparent 52px),repeating-linear-gradient(90deg,rgba(200,52,31,.15) 0,rgba(200,52,31,.15) 26px,transparent 26px,transparent 52px);
-  color:var(--ink);font-family:'Zen Maru Gothic',sans-serif;display:flex;flex-direction:column;align-items:center;padding:36px 28px 28px;overflow:hidden}
+.app{width:390px;height:690px;position:relative;transform-origin:top left;color:var(--ink);font-family:'Zen Maru Gothic',sans-serif;display:flex;flex-direction:column;align-items:center;padding:36px 28px 28px;overflow:hidden}
 .screen{width:100%;display:flex;flex-direction:column;align-items:center;flex:1}
 .screen[hidden]{display:none}
 .mincho{font-family:'Shippori Mincho',serif;font-weight:800}
-.tagline{margin:0 0 12px;font-size:21px;font-weight:700;letter-spacing:.06em;color:#7E1F10}
-h1{margin:0;font-size:68px;line-height:1.2;letter-spacing:.08em;text-align:center}
+.tagline{margin:0 0 12px;font-size:24px;font-weight:700;letter-spacing:.06em;color:#7E1F10}
+h1{margin:0;font-size:76px;line-height:1.2;letter-spacing:.08em;text-align:center}
 h1 span{display:block}
 .start-mid{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;width:100%}
-#draw{width:200px;height:200px;border-radius:50%;border:none;background:var(--red);color:#FFF8EA;font-size:60px;font-weight:900;letter-spacing:.1em;cursor:pointer;box-shadow:0 0 0 8px var(--cream),0 0 0 12px var(--red),0 14px 0 12px var(--red-dark)}
-.hint{margin:0;font-size:21px;font-weight:700;line-height:1.6;text-align:center;color:#4A3B2C}
+#draw{width:224px;height:224px;border-radius:50%;border:none;background:var(--red);color:#FFF8EA;font-size:68px;font-weight:900;letter-spacing:.1em;cursor:pointer;box-shadow:0 0 0 8px var(--cream),0 0 0 12px var(--red),0 14px 0 12px var(--red-dark)}
+.hint{margin:0;font-size:25px;font-weight:700;line-height:1.6;text-align:center;color:#4A3B2C}
+.flank{display:flex;align-items:center;justify-content:space-between;width:390px;flex:none}
+.deco{width:66px;height:85px;flex:none;pointer-events:none}
+.deco.r{transform:scaleX(-1)}
 .shake-wrap{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px}
 .box{width:130px;height:210px;border-radius:14px 14px 22px 22px;background:var(--red);display:flex;align-items:center;justify-content:center;box-shadow:0 10px 0 var(--red-dark);animation:shake .5s ease-in-out infinite}
 .box span{font-size:54px;color:#FFF8EA;writing-mode:vertical-rl;letter-spacing:.2em}
-.shaking-text{margin:0;font-size:32px;font-weight:900;letter-spacing:.15em;color:#9A2A18}
+.shaking-text{margin:0;font-size:36px;font-weight:900;letter-spacing:.15em;color:#9A2A18}
 .result{gap:16px;animation:pop .7s cubic-bezier(.17,1.4,.4,1) both}
 .fortune span{animation:fortune-pop .8s cubic-bezier(.17,1.5,.35,1) .05s both}
 .card{width:100%;background:#FFFAF0;border:3px solid var(--red);border-radius:6px;padding:20px 14px;display:flex;gap:16px;align-items:stretch}
-.fortune{display:flex;align-items:center;justify-content:center;width:104px;flex-shrink:0;background:var(--red);border-radius:4px;padding:14px 0}
-.fortune span{font-size:74px;line-height:1.1;color:#FFF8EA;writing-mode:vertical-rl;letter-spacing:.1em}
-.msg{margin:0;align-self:center;font-size:21px;font-weight:700;line-height:1.6;min-width:0}
+.fortune{display:flex;align-items:center;justify-content:center;width:116px;flex-shrink:0;background:var(--red);border-radius:4px;padding:14px 0}
+.fortune span{font-size:84px;line-height:1.1;color:#FFF8EA;writing-mode:vertical-rl;letter-spacing:.1em}
+.msg{margin:0;align-self:center;font-size:24px;font-weight:700;line-height:1.6;min-width:0}
 .prize{width:100%;background:var(--prize);color:#FFF8EA;border-radius:6px;padding:22px 16px;display:flex;flex-direction:column;align-items:center;gap:6px}
 .prize .hit{font-size:32px;font-weight:700;letter-spacing:.2em;color:#F4C95D}
-.prize .l1{font-size:38px;letter-spacing:.04em}
-.prize .l2{font-size:34px;letter-spacing:.04em}
-.note{margin:0;font-size:18px;font-weight:700;line-height:1.6;text-align:center;color:#4A3B2C}
+.prize .l1{font-size:40px;letter-spacing:.02em;white-space:nowrap}
+.prize .l2{font-size:40px;letter-spacing:.04em}
+.back{margin-top:4px;min-height:60px;padding:10px 20px;border:3px solid var(--red);border-radius:999px;background:#FFFAF0;color:#7E1F10;font-size:21px;white-space:nowrap;font-weight:900;letter-spacing:.06em;cursor:pointer}
+.back:active{background:#F4D9C9}
 .flash{position:fixed;inset:0;background:#fff;opacity:0;pointer-events:none;z-index:5;animation:flash .45s cubic-bezier(.1,.8,.3,1) forwards}
 .flash-glow{position:fixed;left:50%;top:42%;width:420vmax;height:420vmax;margin-left:-210vmax;margin-top:-210vmax;border-radius:50%;
   background:radial-gradient(circle,rgba(255,250,225,1) 0%,rgba(255,224,140,.8) 24%,rgba(255,205,90,.4) 42%,rgba(255,205,90,0) 62%);
@@ -68,12 +75,51 @@ h1 span{display:block}
 </style>
 </head>
 <body>
-<main class="app">
+<div id="wrap"><main class="app" id="app">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="kadomatsu" viewBox="0 0 100 128">
+      <!-- 松の枝 -->
+      <g stroke="#2F6B3A" stroke-width="3.2" stroke-linecap="round" fill="none">
+        <path d="M50 76 L12 52 M50 76 L8 66 M50 76 L14 82 M50 76 L22 40 M50 76 L88 54 M50 76 L92 68 M50 76 L84 40"/>
+      </g>
+      <g stroke="#3F8A4C" stroke-width="2" stroke-linecap="round" fill="none">
+        <path d="M50 76 L18 46 M50 76 L12 74 M50 76 L30 36 M50 76 L84 48 M50 76 L90 76"/>
+      </g>
+      <!-- 竹(3本) -->
+      <g>
+        <path d="M60 106 V58 L74 50 V106 Z" fill="#6FAE55"/>
+        <path d="M60 58 L74 50 V58 Z" fill="#E9F1C8"/>
+        <path d="M60 58 L74 50 L74 54 L60 62 Z" fill="#4C8A3E"/>
+        <path d="M26 106 V44 L40 36 V106 Z" fill="#6FAE55"/>
+        <path d="M26 44 L40 36 V40 L26 48 Z" fill="#4C8A3E"/>
+        <path d="M43 108 V14 L58 5 V108 Z" fill="#79BC5D"/>
+        <path d="M43 14 L58 5 V10 L43 19 Z" fill="#4C8A3E"/>
+        <path d="M44 15 L57 8 V9 L44 16 Z" fill="#F3F6DA"/>
+        <g stroke="#3E7A34" stroke-width="2.4" stroke-linecap="round">
+          <path d="M43 40 H58 M43 70 H58 M26 70 H40 M60 82 H74"/>
+        </g>
+        <path d="M47 20 V104 M30 50 V104 M64 62 V104" stroke="#A5D58A" stroke-width="2.4" stroke-linecap="round"/>
+      </g>
+      <!-- 梅 -->
+      <g fill="#F29AA8">
+        <g transform="translate(14 36)"><circle r="4" cx="0" cy="-5"/><circle r="4" cx="5" cy="-1.5"/><circle r="4" cx="3" cy="4"/><circle r="4" cx="-3" cy="4"/><circle r="4" cx="-5" cy="-1.5"/><circle r="2" fill="#F5C842"/></g>
+        <g transform="translate(88 30)"><circle r="4" cx="0" cy="-5"/><circle r="4" cx="5" cy="-1.5"/><circle r="4" cx="3" cy="4"/><circle r="4" cx="-3" cy="4"/><circle r="4" cx="-5" cy="-1.5"/><circle r="2" fill="#F5C842"/></g>
+      </g>
+      <!-- 藁の台と縄 -->
+      <path d="M14 98 Q50 90 86 98 L82 124 Q50 128 18 124 Z" fill="#D9B26B"/>
+      <g stroke="#A97F3F" stroke-width="1.6" stroke-linecap="round"><path d="M24 100 V124 M34 98 V126 M44 97 V127 M56 97 V127 M66 98 V126 M76 100 V124"/></g>
+      <path d="M14 106 Q50 98 86 106 L85 114 Q50 106 15 114 Z" fill="#C8341F"/>
+      <path d="M14 106 Q50 98 86 106" stroke="#FFF8EA" stroke-width="2" fill="none"/>
+    </symbol>
+  </defs>
+</svg>
+
   <section id="s-start" class="screen">
     <p class="tagline">明日の君は 今日よりすごい</p>
     <h1 class="mincho"><span>教室</span><span>おみくじ</span></h1>
     <div class="start-mid">
-      <button id="draw" type="button" aria-label="おみくじをひく">ひく</button>
+      <div class="flank"><svg class="deco l" viewBox="0 0 100 128" aria-hidden="true"><use href="#kadomatsu"/></svg><button id="draw" type="button" aria-label="おみくじをひく">ひく</button><svg class="deco r" viewBox="0 0 100 128" aria-hidden="true"><use href="#kadomatsu"/></svg></div>
       <p class="hint">ボタンをタップして<br>今年の運勢を見てみよう！</p>
     </div>
   </section>
@@ -90,26 +136,27 @@ h1 span{display:block}
     </div>
     <div class="prize">
       <span class="hit">あたり！</span>
-      <span class="mincho l1">1回無料利用券</span>
-      <span class="mincho l2">プレゼント！</span>
+      <span class="mincho l1" id="prize1"></span>
+      <span class="mincho l2" id="prize2"></span>
     </div>
-    <p class="note">この画面をスタッフに見せて！</p>
+    <div class="flank"><svg class="deco l" viewBox="0 0 100 128" aria-hidden="true"><use href="#kadomatsu"/></svg><button id="back" class="back" type="button">おみくじ画面に戻る</button><svg class="deco r" viewBox="0 0 100 128" aria-hidden="true"><use href="#kadomatsu"/></svg></div>
   </section>
-</main>
+</main></div>
 <script>
 (function () {
-  var KEY = 'omikuji-drawn-v1';          // 引き済みフラグ(端末のブラウザ単位)
-  var FORTUNES = [
-    { name: '大吉', message: '今年はあなたの年！うまくいかないことがあっても諦めずに突き進もう！' }
-  ];
+  // 店頭のiPadで、お客さんが押してスタッフがその場で結果を見る前提のため、
+  // 回数制限や結果の保存はしない。
+  var DAIKICHI_RATE = 0.8;
+  var FORTUNES = {
+    daikichi: { name: '大吉', message: '今年はあなたの年！うまくいかないことがあっても諦めずに突き進もう！', prize1: '1回無料利用券', prize2: 'プレゼント！' },
+    chukichi: { name: '中吉', message: '今年もいい一年になりそう！コツコツ続ければ、きっと大きな成果につながるよ！', prize1: 'ドリンク1本', prize2: 'プレゼント！' }
+  };
   var $ = function (id) { return document.getElementById(id); };
-  var reduceMotion = false;
-  try { reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
-
   function show(id) {
     ['s-start', 's-shake', 's-result'].forEach(function (s) { $(s).hidden = (s !== id); });
   }
-
+  var reduceMotion = false;
+  try { reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
   function playRevealEffect() {
     if (reduceMotion) return;
     var flash = document.createElement('div');
@@ -203,22 +250,37 @@ h1 span{display:block}
     }
   }
 
-  function showResult(idx, withEffect) {
-    var f = FORTUNES[idx] || FORTUNES[0];
+  // 画面の大きさに合わせて、390px幅のレイアウトごと拡大・縮小する(iPadでは文字も大きくなる)。
+  var APP_W = 390, APP_H = 690, MAX_SCALE = 2.4;
+  function fit() {
+    var s = Math.min(window.innerWidth / APP_W, window.innerHeight / APP_H, MAX_SCALE);
+    $('app').style.transform = 'scale(' + s + ')';
+    $('wrap').style.width = (APP_W * s) + 'px';
+    $('wrap').style.height = (APP_H * s) + 'px';
+    document.body.style.setProperty('--s', s);
+  }
+  fit();
+  window.addEventListener('resize', fit);
+  window.addEventListener('orientationchange', fit);
+  $('back').addEventListener('click', function () {
+    var amb = document.getElementById('ambientLayer');
+    if (amb) amb.remove();
+    show('s-start');
+  });
+  function showResult(code, withEffect) {
+    var f = FORTUNES[code];
     $('fortune-name').textContent = f.name;
     $('fortune-msg').textContent = f.message;
+    $('prize1').textContent = f.prize1;
+    $('prize2').textContent = f.prize2;
     show('s-result');
     if (withEffect) playRevealEffect();
     spawnAmbientSparkle();
   }
-  var drawn = false;
-  try { drawn = !!localStorage.getItem(KEY); } catch (e) {}
-  if (drawn) { showResult(0, false); }
   $('draw').addEventListener('click', function () {
-    var idx = Math.floor(Math.random() * FORTUNES.length);
-    try { localStorage.setItem(KEY, JSON.stringify({ idx: idx })); } catch (e) {}
+    var code = Math.random() < DAIKICHI_RATE ? 'daikichi' : 'chukichi';
     show('s-shake');
-    setTimeout(function () { showResult(idx, true); }, 1600);
+    setTimeout(function () { showResult(code, true); }, 1600);
   });
 })();
 </script>
