@@ -16,7 +16,7 @@ body{--s:1;margin:0;min-height:100vh;min-height:100dvh;display:flex;justify-cont
 /* 390px幅の画面を、iPadなど大きい画面では画面いっぱいまで拡大して表示する(JSでscaleを計算) */
 #wrap{flex:none}
 button{font-family:inherit}
-.app{width:390px;height:830px;position:relative;transform-origin:top left;color:var(--ink);font-family:'Zen Maru Gothic',sans-serif;display:flex;flex-direction:column;align-items:center;padding:36px 28px 150px;overflow:hidden}
+.app{width:390px;height:790px;position:relative;transform-origin:top left;color:var(--ink);font-family:'Zen Maru Gothic',sans-serif;display:flex;flex-direction:column;align-items:center;padding:36px 28px 28px;overflow:hidden}
 .screen{width:100%;display:flex;flex-direction:column;align-items:center;flex:1}
 .screen[hidden]{display:none}
 .mincho{font-family:'Shippori Mincho',serif;font-weight:800}
@@ -26,10 +26,9 @@ h1 span{display:block}
 .start-mid{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;width:100%}
 #draw{width:224px;height:224px;border-radius:50%;border:none;background:var(--red);color:#FFF8EA;font-size:68px;font-weight:900;letter-spacing:.1em;cursor:pointer;box-shadow:0 0 0 8px var(--cream),0 0 0 12px var(--red),0 14px 0 12px var(--red-dark)}
 .hint{margin:0;font-size:25px;font-weight:700;line-height:1.6;text-align:center;color:#4A3B2C}
-.deco{position:absolute;bottom:10px;width:118px;height:150px;pointer-events:none}
-.deco.l{left:10px}
-.deco.r{right:10px;transform:scaleX(-1)}
-.deco[hidden]{display:none}
+.flank{display:flex;align-items:center;justify-content:space-between;width:390px;flex:none}
+.deco{width:66px;height:85px;flex:none;pointer-events:none}
+.deco.r{transform:scaleX(-1)}
 .shake-wrap{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px}
 .box{width:130px;height:210px;border-radius:14px 14px 22px 22px;background:var(--red);display:flex;align-items:center;justify-content:center;box-shadow:0 10px 0 var(--red-dark);animation:shake .5s ease-in-out infinite}
 .box span{font-size:54px;color:#FFF8EA;writing-mode:vertical-rl;letter-spacing:.2em}
@@ -41,9 +40,9 @@ h1 span{display:block}
 .msg{margin:0;align-self:center;font-size:24px;font-weight:700;line-height:1.6;min-width:0}
 .prize{width:100%;background:var(--prize);color:#FFF8EA;border-radius:6px;padding:22px 16px;display:flex;flex-direction:column;align-items:center;gap:6px}
 .prize .hit{font-size:26px;font-weight:700;letter-spacing:.3em;color:#F4C95D}
-.prize .l1{font-size:44px;letter-spacing:.04em}
+.prize .l1{font-size:40px;letter-spacing:.02em;white-space:nowrap}
 .prize .l2{font-size:40px;letter-spacing:.04em}
-.back{margin-top:4px;min-height:64px;padding:12px 32px;border:3px solid var(--red);border-radius:999px;background:#FFFAF0;color:#7E1F10;font-size:26px;font-weight:900;letter-spacing:.06em;cursor:pointer}
+.back{margin-top:4px;min-height:60px;padding:10px 20px;border:3px solid var(--red);border-radius:999px;background:#FFFAF0;color:#7E1F10;font-size:21px;white-space:nowrap;font-weight:900;letter-spacing:.06em;cursor:pointer}
 .back:active{background:#F4D9C9}
 .note{margin:0;font-size:23px;font-weight:700;line-height:1.6;text-align:center;color:#4A3B2C}
 @keyframes shake{0%{transform:rotate(0)}15%{transform:rotate(-14deg) translateY(-6px)}30%{transform:rotate(12deg)}45%{transform:rotate(-12deg) translateY(-6px)}60%{transform:rotate(10deg)}75%{transform:rotate(-8deg)}100%{transform:rotate(0)}}
@@ -91,13 +90,12 @@ h1 span{display:block}
     </symbol>
   </defs>
 </svg>
-  <svg class="deco l" id="deco-l" viewBox="0 0 100 128" aria-hidden="true"><use href="#kadomatsu"/></svg>
-  <svg class="deco r" id="deco-r" viewBox="0 0 100 128" aria-hidden="true"><use href="#kadomatsu"/></svg>
+
   <section id="s-start" class="screen">
     <p class="tagline">明日の君は 今日よりすごい</p>
     <h1 class="mincho"><span>教室</span><span>おみくじ</span></h1>
     <div class="start-mid">
-      <button id="draw" type="button" aria-label="おみくじをひく">ひく</button>
+      <div class="flank"><svg class="deco l" viewBox="0 0 100 128" aria-hidden="true"><use href="#kadomatsu"/></svg><button id="draw" type="button" aria-label="おみくじをひく">ひく</button><svg class="deco r" viewBox="0 0 100 128" aria-hidden="true"><use href="#kadomatsu"/></svg></div>
       <p class="hint">ボタンをタップして<br>今日の運勢を見てみよう！</p>
     </div>
   </section>
@@ -118,7 +116,7 @@ h1 span{display:block}
       <span class="mincho l2" id="prize2"></span>
     </div>
     <p class="note">この画面をスタッフに見せて！</p>
-    <button id="back" class="back" type="button">おみくじ画面に戻る</button>
+    <div class="flank"><svg class="deco l" viewBox="0 0 100 128" aria-hidden="true"><use href="#kadomatsu"/></svg><button id="back" class="back" type="button">おみくじ画面に戻る</button><svg class="deco r" viewBox="0 0 100 128" aria-hidden="true"><use href="#kadomatsu"/></svg></div>
   </section>
 </main></div>
 <script>
@@ -127,16 +125,15 @@ h1 span{display:block}
   // 回数制限や結果の保存はしない。
   var DAIKICHI_RATE = 0.8;
   var FORTUNES = {
-    daikichi: { name: '大吉', message: '今年はあなたの年！うまくいかないことがあっても諦めずに突き進もう！', prize1: '本日の利用が', prize2: '無料！' },
+    daikichi: { name: '大吉', message: '今年はあなたの年！うまくいかないことがあっても諦めずに突き進もう！', prize1: '1回無料利用券', prize2: 'プレゼント！' },
     chukichi: { name: '中吉', message: '今年もいい一年になりそう！コツコツ続ければ、きっと大きな成果につながるよ！', prize1: 'ドリンク1本', prize2: 'プレゼント！' }
   };
   var $ = function (id) { return document.getElementById(id); };
   function show(id) {
     ['s-start', 's-shake', 's-result'].forEach(function (s) { $(s).hidden = (s !== id); });
-    $('deco-l').hidden = $('deco-r').hidden = (id === 's-shake');
   }
   // 画面の大きさに合わせて、390px幅のレイアウトごと拡大・縮小する(iPadでは文字も大きくなる)。
-  var APP_W = 390, APP_H = 830, MAX_SCALE = 2.4;
+  var APP_W = 390, APP_H = 790, MAX_SCALE = 2.4;
   function fit() {
     var s = Math.min(window.innerWidth / APP_W, window.innerHeight / APP_H, MAX_SCALE);
     $('app').style.transform = 'scale(' + s + ')';
