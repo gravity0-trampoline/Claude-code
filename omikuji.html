@@ -42,9 +42,6 @@ h1 span{display:block}
 .back{margin-top:4px;min-height:56px;padding:12px 28px;border:3px solid var(--red);border-radius:999px;background:#FFFAF0;color:#7E1F10;font-size:22px;font-weight:900;letter-spacing:.06em;cursor:pointer}
 .back:active{background:#F4D9C9}
 .note{margin:0;font-size:18px;font-weight:700;line-height:1.6;text-align:center;color:#4A3B2C}
-.valid{width:100%;background:#FFFAF0;border:3px solid var(--red);border-radius:6px;padding:10px 12px;text-align:center}
-.valid .d{display:block;font-size:26px;font-weight:900;color:#7E1F10;letter-spacing:.04em}
-.valid .t{display:block;font-size:22px;font-weight:700;font-variant-numeric:tabular-nums;color:#2B2118}
 @keyframes shake{0%{transform:rotate(0)}15%{transform:rotate(-14deg) translateY(-6px)}30%{transform:rotate(12deg)}45%{transform:rotate(-12deg) translateY(-6px)}60%{transform:rotate(10deg)}75%{transform:rotate(-8deg)}100%{transform:rotate(0)}}
 @keyframes pop{from{transform:scale(.85);opacity:.2}to{transform:scale(1);opacity:1}}
 @media (prefers-reduced-motion:reduce){.box,.result{animation:none}}
@@ -76,19 +73,14 @@ h1 span{display:block}
       <span class="mincho l1" id="prize1"></span>
       <span class="mincho l2" id="prize2"></span>
     </div>
-    <div class="valid" aria-live="off">
-      <span class="d" id="today"></span>
-      <span class="t" id="clock"></span>
-    </div>
-    <p class="note">この画面をスタッフに見せて！<br>本日限り有効です</p>
+    <p class="note">この画面をスタッフに見せて！</p>
     <button id="back" class="back" type="button">おみくじ画面に戻る</button>
   </section>
 </main></div>
 <script>
 (function () {
-  // 結果は「その日限り」。画面に今日の日付と動く時計を出し、スタッフが
-  // 当日の画面かどうかを確認できるようにする(前日のスクリーンショットの使い回し防止)。
-  // 買った場所(店頭)でスタッフが見る前提のため、回数制限や結果の保存はしない。
+  // 店頭のiPadで、お客さんが押してスタッフがその場で結果を見る前提のため、
+  // 回数制限や結果の保存はしない。
   var DAIKICHI_RATE = 0.8;
   var FORTUNES = {
     daikichi: { name: '大吉', message: '今年はあなたの年！うまくいかないことがあっても諦めずに突き進もう！', prize1: '本日の利用が', prize2: '無料！' },
@@ -98,14 +90,6 @@ h1 span{display:block}
   function show(id) {
     ['s-start', 's-shake', 's-result'].forEach(function (s) { $(s).hidden = (s !== id); });
   }
-  var DAYS = ['日', '月', '火', '水', '木', '金', '土'];
-  function pad(n) { return (n < 10 ? '0' : '') + n; }
-  function tick() {
-    var d = new Date();
-    $('today').textContent = (d.getMonth() + 1) + '月' + d.getDate() + '日（' + DAYS[d.getDay()] + '）';
-    $('clock').textContent = pad(d.getHours()) + ':' + pad(d.getMinutes()) + ':' + pad(d.getSeconds());
-  }
-  var timer = null;
   // 画面の大きさに合わせて、390px幅のレイアウトごと拡大・縮小する(iPadでは文字も大きくなる)。
   var APP_W = 390, APP_H = 800, MAX_SCALE = 2.4;
   function fit() {
@@ -119,7 +103,6 @@ h1 span{display:block}
   window.addEventListener('resize', fit);
   window.addEventListener('orientationchange', fit);
   $('back').addEventListener('click', function () {
-    if (timer) { clearInterval(timer); timer = null; }
     show('s-start');
   });
   function showResult(code) {
@@ -128,8 +111,6 @@ h1 span{display:block}
     $('fortune-msg').textContent = f.message;
     $('prize1').textContent = f.prize1;
     $('prize2').textContent = f.prize2;
-    tick();
-    if (!timer) timer = setInterval(tick, 1000);
     show('s-result');
   }
   $('draw').addEventListener('click', function () {
