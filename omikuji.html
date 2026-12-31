@@ -11,11 +11,12 @@
 <style>
 :root{--red:#C8341F;--red-dark:#8F2314;--prize:#A8281A;--cream:#FBF1DC;--ink:#2B2118}
 *{box-sizing:border-box}
-body{margin:0;background:#eee;display:flex;justify-content:center}
+body{--s:1;margin:0;min-height:100vh;min-height:100dvh;display:flex;justify-content:center;align-items:center;background-color:var(--cream);
+  background-image:repeating-linear-gradient(0deg,rgba(200,52,31,.15) 0,rgba(200,52,31,.15) calc(26px*var(--s)),transparent calc(26px*var(--s)),transparent calc(52px*var(--s))),repeating-linear-gradient(90deg,rgba(200,52,31,.15) 0,rgba(200,52,31,.15) calc(26px*var(--s)),transparent calc(26px*var(--s)),transparent calc(52px*var(--s)));overflow:hidden}
+/* 390px幅の画面を、iPadなど大きい画面では画面いっぱいまで拡大して表示する(JSでscaleを計算) */
+#wrap{flex:none}
 button{font-family:inherit}
-.app{width:100%;max-width:390px;min-height:100vh;min-height:100dvh;background-color:var(--cream);
-  background-image:repeating-linear-gradient(0deg,rgba(200,52,31,.15) 0,rgba(200,52,31,.15) 26px,transparent 26px,transparent 52px),repeating-linear-gradient(90deg,rgba(200,52,31,.15) 0,rgba(200,52,31,.15) 26px,transparent 26px,transparent 52px);
-  color:var(--ink);font-family:'Zen Maru Gothic',sans-serif;display:flex;flex-direction:column;align-items:center;padding:36px 28px 28px;overflow:hidden}
+.app{width:390px;height:800px;transform-origin:top left;color:var(--ink);font-family:'Zen Maru Gothic',sans-serif;display:flex;flex-direction:column;align-items:center;padding:36px 28px 28px;overflow:hidden}
 .screen{width:100%;display:flex;flex-direction:column;align-items:center;flex:1}
 .screen[hidden]{display:none}
 .mincho{font-family:'Shippori Mincho',serif;font-weight:800}
@@ -38,6 +39,8 @@ h1 span{display:block}
 .prize .hit{font-size:22px;font-weight:700;letter-spacing:.3em;color:#F4C95D}
 .prize .l1{font-size:38px;letter-spacing:.04em}
 .prize .l2{font-size:34px;letter-spacing:.04em}
+.back{margin-top:4px;min-height:56px;padding:12px 28px;border:3px solid var(--red);border-radius:999px;background:#FFFAF0;color:#7E1F10;font-size:22px;font-weight:900;letter-spacing:.06em;cursor:pointer}
+.back:active{background:#F4D9C9}
 .note{margin:0;font-size:18px;font-weight:700;line-height:1.6;text-align:center;color:#4A3B2C}
 .valid{width:100%;background:#FFFAF0;border:3px solid var(--red);border-radius:6px;padding:10px 12px;text-align:center}
 .valid .d{display:block;font-size:26px;font-weight:900;color:#7E1F10;letter-spacing:.04em}
@@ -48,7 +51,7 @@ h1 span{display:block}
 </style>
 </head>
 <body>
-<main class="app">
+<div id="wrap"><main class="app" id="app">
   <section id="s-start" class="screen">
     <p class="tagline">明日の君は 今日よりすごい</p>
     <h1 class="mincho"><span>教室</span><span>おみくじ</span></h1>
@@ -78,8 +81,9 @@ h1 span{display:block}
       <span class="t" id="clock"></span>
     </div>
     <p class="note">この画面をスタッフに見せて！<br>本日限り有効です</p>
+    <button id="back" class="back" type="button">おみくじ画面に戻る</button>
   </section>
-</main>
+</main></div>
 <script>
 (function () {
   // 結果は「その日限り」。画面に今日の日付と動く時計を出し、スタッフが
@@ -102,6 +106,22 @@ h1 span{display:block}
     $('clock').textContent = pad(d.getHours()) + ':' + pad(d.getMinutes()) + ':' + pad(d.getSeconds());
   }
   var timer = null;
+  // 画面の大きさに合わせて、390px幅のレイアウトごと拡大・縮小する(iPadでは文字も大きくなる)。
+  var APP_W = 390, APP_H = 800, MAX_SCALE = 2.4;
+  function fit() {
+    var s = Math.min(window.innerWidth / APP_W, window.innerHeight / APP_H, MAX_SCALE);
+    $('app').style.transform = 'scale(' + s + ')';
+    $('wrap').style.width = (APP_W * s) + 'px';
+    $('wrap').style.height = (APP_H * s) + 'px';
+    document.body.style.setProperty('--s', s);
+  }
+  fit();
+  window.addEventListener('resize', fit);
+  window.addEventListener('orientationchange', fit);
+  $('back').addEventListener('click', function () {
+    if (timer) { clearInterval(timer); timer = null; }
+    show('s-start');
+  });
   function showResult(code) {
     var f = FORTUNES[code];
     $('fortune-name').textContent = f.name;
