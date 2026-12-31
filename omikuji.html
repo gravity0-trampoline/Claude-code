@@ -16,7 +16,7 @@ body{--s:1;margin:0;min-height:100vh;min-height:100dvh;display:flex;justify-cont
 /* 390px幅の画面を、iPadなど大きい画面では画面いっぱいまで拡大して表示する(JSでscaleを計算) */
 #wrap{flex:none}
 button{font-family:inherit}
-.app{width:390px;height:790px;position:relative;transform-origin:top left;color:var(--ink);font-family:'Zen Maru Gothic',sans-serif;display:flex;flex-direction:column;align-items:center;padding:36px 28px 28px;overflow:hidden}
+.app{width:390px;height:690px;position:relative;transform-origin:top left;color:var(--ink);font-family:'Zen Maru Gothic',sans-serif;display:flex;flex-direction:column;align-items:center;padding:36px 28px 28px;overflow:hidden}
 .screen{width:100%;display:flex;flex-direction:column;align-items:center;flex:1}
 .screen[hidden]{display:none}
 .mincho{font-family:'Shippori Mincho',serif;font-weight:800}
@@ -44,7 +44,6 @@ h1 span{display:block}
 .prize .l2{font-size:40px;letter-spacing:.04em}
 .back{margin-top:4px;min-height:60px;padding:10px 20px;border:3px solid var(--red);border-radius:999px;background:#FFFAF0;color:#7E1F10;font-size:21px;white-space:nowrap;font-weight:900;letter-spacing:.06em;cursor:pointer}
 .back:active{background:#F4D9C9}
-.note{margin:0;font-size:23px;font-weight:700;line-height:1.6;text-align:center;color:#4A3B2C}
 @keyframes shake{0%{transform:rotate(0)}15%{transform:rotate(-14deg) translateY(-6px)}30%{transform:rotate(12deg)}45%{transform:rotate(-12deg) translateY(-6px)}60%{transform:rotate(10deg)}75%{transform:rotate(-8deg)}100%{transform:rotate(0)}}
 @keyframes pop{from{transform:scale(.85);opacity:.2}to{transform:scale(1);opacity:1}}
 @media (prefers-reduced-motion:reduce){.box,.result{animation:none}}
@@ -115,7 +114,6 @@ h1 span{display:block}
       <span class="mincho l1" id="prize1"></span>
       <span class="mincho l2" id="prize2"></span>
     </div>
-    <p class="note">この画面をスタッフに見せて！</p>
     <div class="flank"><svg class="deco l" viewBox="0 0 100 128" aria-hidden="true"><use href="#kadomatsu"/></svg><button id="back" class="back" type="button">おみくじ画面に戻る</button><svg class="deco r" viewBox="0 0 100 128" aria-hidden="true"><use href="#kadomatsu"/></svg></div>
   </section>
 </main></div>
@@ -133,7 +131,7 @@ h1 span{display:block}
     ['s-start', 's-shake', 's-result'].forEach(function (s) { $(s).hidden = (s !== id); });
   }
   // 画面の大きさに合わせて、390px幅のレイアウトごと拡大・縮小する(iPadでは文字も大きくなる)。
-  var APP_W = 390, APP_H = 790, MAX_SCALE = 2.4;
+  var APP_W = 390, APP_H = 690, MAX_SCALE = 2.4;
   function fit() {
     var s = Math.min(window.innerWidth / APP_W, window.innerHeight / APP_H, MAX_SCALE);
     $('app').style.transform = 'scale(' + s + ')';
