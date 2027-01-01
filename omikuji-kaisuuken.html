@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>教室おみくじ | Gravity ZERO</title>
+<title>グラビティ・ゼロおみくじ</title>
 <link rel="apple-touch-icon" href="グラゼロ教室アイコン.jpg">
 <link rel="icon" type="image/jpeg" href="グラゼロ教室アイコン.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -23,6 +23,7 @@ button{font-family:inherit}
 .tagline{margin:0 0 12px;font-size:24px;font-weight:700;letter-spacing:.06em;color:#7E1F10}
 h1{margin:0;font-size:76px;line-height:1.2;letter-spacing:.08em;text-align:center}
 h1 span{display:block}
+h1 .sub{font-size:40px;letter-spacing:.04em;margin-bottom:4px;white-space:nowrap}
 .start-mid{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;width:100%}
 #draw{width:224px;height:224px;border-radius:50%;border:none;background:var(--red);color:#FFF8EA;font-size:68px;font-weight:900;letter-spacing:.1em;cursor:pointer;box-shadow:0 0 0 8px var(--cream),0 0 0 12px var(--red),0 14px 0 12px var(--red-dark)}
 .hint{margin:0;font-size:25px;font-weight:700;line-height:1.6;text-align:center;color:#4A3B2C}
@@ -117,7 +118,7 @@ h1 span{display:block}
 
   <section id="s-start" class="screen">
     <p class="tagline">明日の君は 今日よりすごい</p>
-    <h1 class="mincho"><span>教室</span><span>おみくじ</span></h1>
+    <h1 class="mincho"><span class="sub">グラビティ・ゼロ</span><span>おみくじ</span></h1>
     <div class="start-mid">
       <div class="flank"><svg class="deco l" viewBox="0 0 100 128" aria-hidden="true"><use href="#kadomatsu"/></svg><button id="draw" type="button" aria-label="おみくじをひく">ひく</button><svg class="deco r" viewBox="0 0 100 128" aria-hidden="true"><use href="#kadomatsu"/></svg></div>
       <p class="hint">ボタンをタップして<br>今年の運勢を見てみよう！</p>
